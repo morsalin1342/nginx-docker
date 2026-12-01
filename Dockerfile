@@ -63,7 +63,7 @@
 # Debian rather than Alpine: ModSecurity's dependency set — yajl, lmdb, libxml2,
 # curl — is better served by glibc.
 
-ARG NGINX_VERSION=1.30.7
+ARG NGINX_VERSION=1.30.8
 ARG DEBIAN_RELEASE=trixie
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -288,8 +288,8 @@ RUN cmake -S . -B out \
 #
 # The tarball is checked against the SHA-256 that zstd publishes beside it as
 # the release asset zstd-<version>.tar.gz.sha256.
-ARG ZSTD_VERSION=1.5.7
-ARG ZSTD_SHA256=eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3
+ARG ZSTD_VERSION=1.6.0
+ARG ZSTD_SHA256=2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8
 
 WORKDIR /usr/src
 RUN curl -fsSLO "https://github.com/facebook/zstd/releases/download/v${ZSTD_VERSION}/zstd-${ZSTD_VERSION}.tar.gz" \
@@ -377,10 +377,10 @@ FROM nginx:${NGINX_VERSION}-${DEBIAN_RELEASE}
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
 ARG NGINX_VERSION
-ARG CRS_VERSION=v4.30.0
+ARG CRS_VERSION=v4.31.0
 # The SHA-256 of coreruleset-<version>-minimal.tar.gz, as GitHub records it for
 # that asset of the CRS release.
-ARG CRS_SHA256=3d678a41fd5aade34760127fef5dd64fd7a77848913fc0f70dde0cf467c94427
+ARG CRS_SHA256=70e8c32ea5b57962a9081c74b738a498dcd299b1fc32099de6444b8ca5cdd8f5
 
 # licenses is empty on purpose. The repository's own files are MIT, but the image
 # combines software under many licences (the README's Licence section names the main

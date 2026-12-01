@@ -62,7 +62,7 @@ the nginx binary it could have produced is discarded.
 | [fancyindex](https://github.com/aperezdc/ngx-fancyindex) | v0.6.0 | themed directory listings; `autoindex` output is unstyleable |
 | [upload-progress](https://github.com/masterzen/nginx-upload-progress-module) | v0.9.4 | upload progress polling |
 | [ngx_otel_module](https://github.com/nginxinc/nginx-otel) | 0.1.2 | OTLP/gRPC tracing — **from nginx's own package repo**, not built here |
-| [OWASP CRS](https://github.com/coreruleset/coreruleset) | v4.30.0 | shipped with ModSecurity's `modsecurity.conf` and a `main.conf`, **not loaded** |
+| [OWASP CRS](https://github.com/coreruleset/coreruleset) | v4.31.0 | shipped with ModSecurity's `modsecurity.conf` and a `main.conf`, **not loaded** |
 
 That is ten modules in thirteen `.so` files: Brotli, Zstandard and GeoIP2 each build two
 (`ngx_http_brotli_filter_module` and `ngx_http_brotli_static_module`,
@@ -71,7 +71,7 @@ That is ten modules in thirteen `.so` files: Brotli, Zstandard and GeoIP2 each b
 thirteen. The dynamic modules the official image ships and does not load (njs, image_filter,
 xslt, geoip and acme) are not loaded here either; add a `load_module` line for any you use.
 
-The image also contains `acl` (`setfacl`, `getfacl`), so an entrypoint can give a user access to a directory without changing its owner. The base is `nginx:1.30.7` on Debian trixie; the dynamic modules are compiled against exactly that nginx version.
+The image also contains `acl` (`setfacl`, `getfacl`), so an entrypoint can give a user access to a directory without changing its owner. The base is `nginx:1.30.8` on Debian trixie; the dynamic modules are compiled against exactly that nginx version.
 
 `ngx_brotli` publishes no releases, so it is pinned to a commit rather than a branch. An
 unpinned dependency in a WAF-bearing image is a change nobody reviewed arriving under a tag
