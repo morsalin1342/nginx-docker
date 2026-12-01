@@ -27,4 +27,4 @@ jobs:
           persist-credentials: false
 
       - name: Check consistency with the catalog
-        uses: morsalin1342/docker-images@082a0e530ff70a086aac5f94d59cb34eb3082dcc # v1.2.0
+        uses: morsalin1342/docker-images@ea7b2da045d2bdd92b79e4af8c4c775fb641ae14 # v1.3.0
