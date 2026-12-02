@@ -372,7 +372,7 @@ RUN ./configure \
 # ─────────────────────────────────────────────────────────────────────────────
 # The image: stock nginx, plus the modules and the rules
 # ─────────────────────────────────────────────────────────────────────────────
-FROM nginx:${NGINX_VERSION}-${DEBIAN_RELEASE}
+FROM nginx:${NGINX_VERSION}-${DEBIAN_RELEASE} AS runtime
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
